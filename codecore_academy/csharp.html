@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C# Course — CodeCore Academy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">&lt;/&gt;</div>
+      <div>
+        <div class="brand-title">CodeCore Academy</div>
+        <div class="brand-sub">C# Track</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <a class="btn btn-sm" href="index.html">← All Courses</a>
+      <button class="btn btn-sm" onclick="toggleTheme()">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="course-layout">
+      <aside class="sidebar">
+        <div class="bar-label" style="margin-bottom:6px;">
+          <strong>C#</strong>
+          <span id="course-prog-text">0 / 4 done</span>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;">
+          <div class="progress-fill" id="course-prog-bar"></div>
+        </div>
+        <div class="filter-row">
+          <button class="pill active" data-level="All">All</button>
+          <button class="pill" data-level="Beginner">Beginner</button>
+          <button class="pill" data-level="Intermediate">Intermediate</button>
+          <button class="pill" data-level="Pro">Pro</button>
+        </div>
+        <ul class="lesson-list" id="lesson-list"></ul>
+      </aside>
+
+      <section id="lesson-main"></section>
+    </div>
+  </main>
+
+  <script src="data/csharp.js"></script>
+  <script src="app.js"></script>
+  <script>initCourse(window.COURSE_DATA);</script>
+</body>
+</html>

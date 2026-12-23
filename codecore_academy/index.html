@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCore Academy — Understand Code</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-icon">&lt;/&gt;</div>
+      <div>
+        <div class="brand-title">CodeCore Academy</div>
+        <div class="brand-sub">Understand code, don't memorize it</div>
+      </div>
+    </a>
+    <div class="top-actions">
+      <a class="btn btn-sm" href="#glossary">Glossary</a>
+      <button class="btn btn-sm" onclick="toggleTheme()">Theme</button>
+      <button class="btn btn-sm" onclick="resetAllProgress()">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Choose a Language Track</h1>
+      <p>Every lesson is separated into its own lightweight page and built around mental models, clickable line-by-line breakdowns, common misconceptions, and hands-on practice. Progress saves automatically offline in your browser.</p>
+      <div class="overall-bar-wrap">
+        <div class="bar-label">
+          <span>Overall Progress</span>
+          <span id="overall-text">0 / 28 completed</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="overall-bar"></div></div>
+      </div>
+    </section>
+
+    <section class="course-grid">
+      
+      <a class="course-card" href="html.html">
+        <div class="course-card-top">
+          <span class="lang-badge">HTML</span>
+          <span class="course-meta" id="prog-text-html">0 / 4 lessons</span>
+        </div>
+        <h2>HTML</h2>
+        <p>Structure, semantics, accessible forms, and performance-friendly loading.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-html"></div></div>
+      </a>
+      <a class="course-card" href="css.html">
+        <div class="course-card-top">
+          <span class="lang-badge">CSS</span>
+          <span class="course-meta" id="prog-text-css">0 / 4 lessons</span>
+        </div>
+        <h2>CSS</h2>
+        <p>Box model, Flexbox, CSS Grid, and runtime theme variables.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-css"></div></div>
+      </a>
+      <a class="course-card" href="javascript.html">
+        <div class="course-card-top">
+          <span class="lang-badge">JAVASCRIPT</span>
+          <span class="course-meta" id="prog-text-javascript">0 / 4 lessons</span>
+        </div>
+        <h2>JavaScript</h2>
+        <p>Variables, scope, array pipelines, and closures with a live runner.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-javascript"></div></div>
+      </a>
+      <a class="course-card" href="json.html">
+        <div class="course-card-top">
+          <span class="lang-badge">JSON</span>
+          <span class="course-meta" id="prog-text-json">0 / 4 lessons</span>
+        </div>
+        <h2>JSON</h2>
+        <p>Strict data format rules, nesting, serialization, and clean schemas.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-json"></div></div>
+      </a>
+      <a class="course-card" href="python.html">
+        <div class="course-card-top">
+          <span class="lang-badge">PYTHON</span>
+          <span class="course-meta" id="prog-text-python">0 / 4 lessons</span>
+        </div>
+        <h2>Python</h2>
+        <p>Indentation, dicts, list comprehensions, and safe context managers.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-python"></div></div>
+      </a>
+      <a class="course-card" href="csharp.html">
+        <div class="course-card-top">
+          <span class="lang-badge">C#</span>
+          <span class="course-meta" id="prog-text-csharp">0 / 4 lessons</span>
+        </div>
+        <h2>C#</h2>
+        <p>Strong static types, properties, LINQ pipelines, and async/await.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-csharp"></div></div>
+      </a>
+      <a class="course-card" href="cpp.html">
+        <div class="course-card-top">
+          <span class="lang-badge">C++</span>
+          <span class="course-meta" id="prog-text-cpp">0 / 4 lessons</span>
+        </div>
+        <h2>C++</h2>
+        <p>Compilation, references, pointers, and modern RAII smart pointers.</p>
+        <div class="progress-track"><div class="progress-fill" id="prog-bar-cpp"></div></div>
+      </a>
+    </section>
+
+    <section class="panel" id="glossary">
+      <h2>Cross-Language Concept Glossary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>JavaScript</th>
+              <th>Python</th>
+              <th>C#</th>
+              <th>C++</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Variable</strong></td>
+              <td><code>const x = 5;</code></td>
+              <td><code>x = 5</code></td>
+              <td><code>int x = 5;</code></td>
+              <td><code>int x = 5;</code></td>
+            </tr>
+            <tr>
+              <td><strong>Print Output</strong></td>
+              <td><code>console.log(x)</code></td>
+              <td><code>print(x)</code></td>
+              <td><code>Console.WriteLine(x);</code></td>
+              <td><code>std::cout &lt;&lt; x;</code></td>
+            </tr>
+            <tr>
+              <td><strong>Function</strong></td>
+              <td><code>function f(a) &#123;&#125;</code></td>
+              <td><code>def f(a):</code></td>
+              <td><code>int F(int a) &#123;&#125;</code></td>
+              <td><code>int f(int a) &#123;&#125;</code></td>
+            </tr>
+            <tr>
+              <td><strong>List / Array</strong></td>
+              <td><code>[1, 2, 3]</code></td>
+              <td><code>[1, 2, 3]</code></td>
+              <td><code>new List&lt;int&gt;&#123;1,2&#125;</code></td>
+              <td><code>std::vector&lt;int&gt;&#123;1,2&#125;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>CodeCore Academy — Separate offline HTML, CSS &amp; JS files</footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>initHome();</script>
+</body>
+</html>
