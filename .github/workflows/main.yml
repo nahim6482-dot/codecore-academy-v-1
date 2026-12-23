@@ -1,0 +1,131 @@
+name: Build Android APK
+
+env:
+  APP_NAME: "CodeCore Academy"
+  APP_ID: "com.codecore.academy"
+  ICON_SCALE: "0.85"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Create the Capacitor project
+        run: |
+          mkdir -p www assets
+
+          if [ -d "codecore_academy" ]; then
+            cp -r codecore_academy/. www/
+          elif [ -f "index.html" ]; then
+            cp index.html www/
+            [ -f "style.css" ] && cp style.css www/
+            [ -f "app.js" ] && cp app.js www/
+            for f in html.html css.html javascript.html json.html python.html csharp.html cpp.html; do
+              [ -f "$f" ] && cp "$f" www/
+            done
+            [ -d "data" ] && cp -r data www/
+          else
+            echo "Could not find codecore_academy/ or course files."
+            exit 1
+          fi
+
+          npm init -y
+          npm install @capacitor/core @capacitor/android
+          npm install -D @capacitor/cli @capacitor/assets
+
+          cat > capacitor.config.json <<EOF
+          {
+            "appId": "$APP_ID",
+            "appName": "$APP_NAME",
+            "webDir": "www",
+            "android": {
+              "adjustMarginsForEdgeToEdge": "auto"
+            }
+          }
+          EOF
+
+      - name: Create app icons and splash screens
+        run: |
+          pip install pillow
+
+          python3 - <<'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          N = 1024
+
+          if os.path.exists("icon.png"):
+              im = Image.open("icon.png").convert("RGBA")
+              w, h = im.size
+              side = min(w, h)
+              im = im.crop(((w - side) // 2, (h - side) // 2,
+                            (w - side) // 2 + side, (h - side) // 2 + side))
+              im = im.resize((N, N), Image.LANCZOS)
+          else:
+              im = Image.new("RGBA", (N, N), (15, 17, 23, 255))
+              draw = ImageDraw.Draw(im)
+              draw.rounded_rectangle(
+                  (96, 96, 928, 928),
+                  radius=210,
+                  fill=(91, 140, 255, 255)
+              )
+              # Minimal </> glyph strokes
+              draw.line((370, 360, 235, 512), fill=(255, 255, 255, 255), width=64)
+              draw.line((235, 512, 370, 664), fill=(255, 255, 255, 255), width=64)
+              draw.line((654, 360, 789, 512), fill=(255, 255, 255, 255), width=64)
+              draw.line((789, 512, 654, 664), fill=(255, 255, 255, 255), width=64)
+              draw.line((555, 310, 469, 714), fill=(255, 255, 255, 255), width=56)
+
+          im.save("assets/icon-only.png")
+
+          bg = Image.new("RGBA", (N, N), (15, 17, 23, 255))
+          bg.save("assets/icon-background.png")
+
+          scale = max(0.3, min(1.0, float(os.environ.get("ICON_SCALE", "0.85"))))
+          size = int(N * scale)
+          foreground = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+          resized = im.resize((size, size), Image.LANCZOS)
+          foreground.alpha_composite(resized, ((N - size) // 2, (N - size) // 2))
+          foreground.save("assets/icon-foreground.png")
+
+          Image.new("RGB", (2732, 2732), (244, 246, 251)).save("assets/splash.png")
+          Image.new("RGB", (2732, 2732), (15, 17, 23)).save("assets/splash-dark.png")
+          PY
+
+      - name: Build the Android APK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+          npx cap add android
+          npx capacitor-assets generate --android || echo "Icon generation skipped"
+          npx cap sync android
+
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: codecore-academy-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
